@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="8cdd940d-95cc-44b6-a764-2988a2c8d319" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/ml_hw1.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/data/reacher3_test_1.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/data/reacher3_test_2.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/data/reacher3_train_1.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/data/reacher3_train_2.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/data/reacher4_test_1.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/data/reacher4_test_2.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/data/reacher4_train_1.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/data/reacher4_train_2.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/data/reacher6_test_1.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/data/reacher6_test_2.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/data/reacher6_train_1.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/data/reacher6_train_2.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/models/reacher3_model.h5" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/models/reacher3_scaler_X.gz" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/models/reacher3_scaler_Y.gz" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/models/reacher4_model.h5" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/models/reacher4_scaler_X.gz" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/models/reacher4_scaler_Y.gz" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/models/reacher6_model.h5" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/models/reacher6_scaler_X.gz" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/models/reacher6_scaler_Y.gz" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/myMetrix.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/simulate/control_with_model.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/simulate/model_loader.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/train_reacher3.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/train_reacher4.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/train_reacher6.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/utils.py" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 2
+}]]></component>
+  <component name="ProjectId" id="36R0qEddKuahXWp2PZCfU39w5nR" />
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Python.train_reacher3.executor": "Run",
+    "Python.train_reacher4.executor": "Run",
+    "Python.train_reacher6.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "master"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-4f4e415b4190-aa17d162503b-com.jetbrains.pycharm.community.sharedIndexes.bundled-PC-243.26053.29" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="8cdd940d-95cc-44b6-a764-2988a2c8d319" name="Changes" comment="" />
+      <created>1764954264812</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1764954264812</updated>
+    </task>
+    <servers />
+  </component>
+</project>

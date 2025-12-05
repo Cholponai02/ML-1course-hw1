@@ -1,0 +1,13 @@
+Это первый reacher3
+loss: 0.1755
+mae: 0.2979
+val_loss: 0.3127
+val_mae: 0.4109
+
+reacher4
+188/188 ━━━━━━━━━━━━━━━━━━━━ 0s 1ms/step - loss: 0.2290 - mae: 0.3387 - val_loss: 0.3711 - val_mae: 0.4322
+
+
+reacher6
+848/848 ━━━━━━━━━━━━━━━━━━━━ 1s 766us/step - loss: 0.5138 - mae: 0.5680 - val_loss: 0.5722 - val_mae: 0.5971
+
