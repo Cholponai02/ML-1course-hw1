@@ -5,7 +5,7 @@ import joblib
 from sklearn.metrics import r2_score, mean_squared_error, mean_absolute_error # НОВЫЙ ИМПОРТ
 # from tensorflow.keras.callbacks import EarlyStopping # Можно добавить для улучшения
 EarlyStopping = tf.keras.callbacks.EarlyStopping
-
+import time
 TRAIN = "../data/reacher3_train_1.csv"
 TEST = "../data/reacher3_test_1.csv"
 
@@ -49,6 +49,7 @@ early_stop_callback = EarlyStopping(
 callbacks = [early_stop_callback]
 
 print("Training...")
+start_time = time.time()
 history = model.fit(
     X_train, Y_train,
     validation_data=(X_test, Y_test),
@@ -56,6 +57,11 @@ history = model.fit(
     batch_size=64,
     callbacks=callbacks # Активировать при использовании Early Stopping
 )
+end_time = time.time()
+training_time_sec = end_time - start_time
+training_time_min = training_time_sec / 60
+
+print(f"\nTraining complete in: {training_time_min:.2f} minutes ({training_time_sec:.2f} seconds)")
 
 # ⭐️ НОВЫЙ БЛОК: Расчет метрик на де-масштабированных данных ⭐️
 print("\n--- Расчет метрик на де-масштабированных данных ---")

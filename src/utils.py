@@ -19,17 +19,22 @@ def load_dataset(path, x_dim, q_dim):
     return X, Y
 
 
-def build_model(input_dim, output_dim):
-    model = tf.keras.Sequential([
-        tf.keras.layers.Dense(128, activation='relu', input_shape=(input_dim,)),
-        tf.keras.layers.Dense(128, activation='relu'),
-        tf.keras.layers.Dense(64, activation='relu'),
-        tf.keras.layers.Dense(output_dim)
-    ])
+def build_model(input_dim, output_dim, layer_sizes=[128, 128, 64], learning_rate=0.001, loss_function='mse'):
+    model = tf.keras.Sequential()
+
+    # Добавление первого слоя с input_shape
+    model.add(tf.keras.layers.Dense(layer_sizes[0], activation='relu', input_shape=(input_dim,)))
+
+    # Добавление остальных скрытых слоев
+    for size in layer_sizes[1:]:
+        model.add(tf.keras.layers.Dense(size, activation='relu'))
+
+    # Выходной слой
+    model.add(tf.keras.layers.Dense(output_dim))
 
     model.compile(
-        optimizer=tf.keras.optimizers.Adam(learning_rate=0.001),
-        loss='mse',
+        optimizer=tf.keras.optimizers.Adam(learning_rate=learning_rate),
+        loss=loss_function,
         metrics=['mae']
     )
     return model

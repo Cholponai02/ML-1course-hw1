@@ -4,15 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="8cdd940d-95cc-44b6-a764-2988a2c8d319" name="Changes" comment="created model and training">
+    <list default="true" id="8cdd940d-95cc-44b6-a764-2988a2c8d319" name="Changes" comment="updated reachers">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/models/reacher3_model.h5" beforeDir="false" afterPath="$PROJECT_DIR$/models/reacher3_model.h5" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/models/reacher4_model.h5" beforeDir="false" afterPath="$PROJECT_DIR$/models/reacher4_model.h5" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/models/reacher6_model.h5" beforeDir="false" afterPath="$PROJECT_DIR$/models/reacher6_model.h5" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/myMetrix.txt" beforeDir="false" afterPath="$PROJECT_DIR$/myMetrix.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/train_reacher3.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/train_reacher3.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/train_reacher4.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/train_reacher4.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/train_reacher6.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/train_reacher6.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/utils.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/utils.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -63,6 +62,7 @@
     "Python.train_reacher3.executor": "Run",
     "Python.train_reacher4.executor": "Run",
     "Python.train_reacher6.executor": "Run",
+    "Python.utils.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "git-widget-placeholder": "master"
@@ -92,7 +92,15 @@
       <option name="project" value="LOCAL" />
       <updated>1764955818362</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="updated reachers">
+      <option name="closed" value="true" />
+      <created>1765037200976</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1765037200976</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -108,6 +116,7 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="created model and training" />
-    <option name="LAST_COMMIT_MESSAGE" value="created model and training" />
+    <MESSAGE value="updated reachers" />
+    <option name="LAST_COMMIT_MESSAGE" value="updated reachers" />
   </component>
 </project>
