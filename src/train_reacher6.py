@@ -2,6 +2,9 @@ from utils import *
 import tensorflow as tf
 import os
 import joblib
+from sklearn.metrics import r2_score, mean_squared_error, mean_absolute_error # НОВЫЙ ИМПОРТ
+
+EarlyStopping = tf.keras.callbacks.EarlyStopping
 
 TRAIN = "../data/reacher6_train_1.csv"
 TEST = "../data/reacher6_test_1.csv"
@@ -33,14 +36,43 @@ print("Building model...")
 model = build_model(input_dim, output_dim)
 model.summary()
 
+early_stop_callback = EarlyStopping(
+    monitor='val_loss',
+    patience=10,
+    restore_best_weights=True,
+    verbose=1 # Полезно для отслеживания в консоли
+)
+callbacks = [early_stop_callback]
+
 print("Training...")
 
 history = model.fit(
     X_train, Y_train,
     validation_data=(X_test, Y_test),
-    epochs=50,
-    batch_size=64
+    epochs=100,
+    batch_size=64,
+    callbacks=callbacks
 )
+
+# ⭐️ НОВЫЙ БЛОК: Расчет метрик на де-масштабированных данных ⭐️
+print("\n--- Расчет метрик на де-масштабированных данных ---")
+
+# 1. Сделать предсказания на масштабированных тестовых данных
+Y_pred_scaled = model.predict(X_test)
+
+# 2. Де-масштабировать истинные Y и предсказанные Y
+Y_pred_descaled = scaler_Y.inverse_transform(Y_pred_scaled)
+Y_true_descaled = scaler_Y.inverse_transform(Y_test)
+
+# 3. Рассчитать финальные метрики
+r2 = r2_score(Y_true_descaled, Y_pred_descaled)
+mse = mean_squared_error(Y_true_descaled, Y_pred_descaled)
+mae = mean_absolute_error(Y_true_descaled, Y_pred_descaled)
+
+print(f"R2 Score (Reacher6): {r2:.4f}")
+print(f"MSE (De-scaled): {mse:.6f}")
+print(f"MAE (De-scaled): {mae:.6f}")
+print("---------------------------------------------------")
 
 print("Saving model...")
 

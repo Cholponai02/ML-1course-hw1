@@ -1,13 +1,11 @@
-Это первый reacher3
-loss: 0.1755
-mae: 0.2979
-val_loss: 0.3127
-val_mae: 0.4109
+R2 Score (Reacher3): 0.7039
+MSE (De-scaled): 0.000662
+MAE (De-scaled): 0.018982
 
-reacher4
-188/188 ━━━━━━━━━━━━━━━━━━━━ 0s 1ms/step - loss: 0.2290 - mae: 0.3387 - val_loss: 0.3711 - val_mae: 0.4322
+R2 Score (Reacher4): 0.6633
+MSE (De-scaled): 0.000951
+MAE (De-scaled): 0.021896
 
-
-reacher6
-848/848 ━━━━━━━━━━━━━━━━━━━━ 1s 766us/step - loss: 0.5138 - mae: 0.5680 - val_loss: 0.5722 - val_mae: 0.5971
-
+R2 Score (Reacher6): 0.4310
+MSE (De-scaled): 0.002379
+MAE (De-scaled): 0.038617
