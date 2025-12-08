@@ -21,7 +21,7 @@ X_test, Y_test = load_dataset(TEST, x_dim, q_dim)
 
 print("Scaling...")
 
-# Scaling (остается без изменений)
+# Scaling
 scaler_X = StandardScaler()
 # scaler_Y = StandardScaler()
 
@@ -34,32 +34,31 @@ X_test = scaler_X.transform(X_test)
 print("Building model...")
 
 #model = build_model(input_dim, output_dim, loss_function='mae')
-## Конфигурация I: Более широкая архитектура, MAE Loss
+## Configuration I: Wider architecture, MAE Loss
 # model = build_model(input_dim, output_dim,
 #                     layer_sizes=[256, 128, 64], # <-- Изменение
 #                     loss_function='mae')
 
-## Конфигурация J: Базовая архитектура, MAE Loss, СНИЖЕННЫЙ LR
+## Configuration J: Basic architecture, MAE Loss, REDUCED LR
 # model = build_model(input_dim, output_dim,
-#                     learning_rate=0.0001, # <-- КРИТИЧНОЕ ИЗМЕНЕНИЕ
+#                     learning_rate=0.0001,
 #                     loss_function='mae')
-# Конфигурация L: Средний LR, MAE Loss
+# Configuration L: MIDDLE LR, MAE Loss
 # model = build_model(input_dim, output_dim,
-#                     learning_rate=0.0005, # <-- Промежуточное значение
+#                     learning_rate=0.0005,
 #                     loss_function='mae')
-# Конфигурация K: Базовая архитектура, Huber Loss, LR=0.001
+# Configuration K: Basic architecture, Huber Loss, LR=0.001
 model = build_model(input_dim, output_dim,
                     learning_rate=0.001,
                     loss_function='huber')
 
 model.summary()
 
-#Настройка Early Stopping
 early_stop_callback = EarlyStopping(
     monitor='val_loss',
     patience=10,
     restore_best_weights=True,
-    verbose=1 # Полезно для отслеживания в консоли
+    verbose=1
 )
 callbacks = [early_stop_callback]
 
@@ -70,7 +69,7 @@ history = model.fit(
     validation_data=(X_test, Y_test),
     epochs=100,
     batch_size=64,
-    callbacks=callbacks # Активировать при использовании Early Stopping
+    callbacks=callbacks
 )
 end_time = time.time()
 training_time_sec = end_time - start_time
@@ -78,17 +77,16 @@ training_time_min = training_time_sec / 60
 
 print(f"\nTraining complete in: {training_time_min:.2f} minutes ({training_time_sec:.2f} seconds)")
 
-# ⭐️ НОВЫЙ БЛОК: Расчет метрик на де-масштабированных данных ⭐️
-print("\n--- Расчет метрик на де-масштабированных данных ---")
+print("\n--- Calculating metrics on downscaled data ---")
 
-# 1. Сделать предсказания на масштабированных тестовых данных
+# 1. Make predictions on scaled test data
 Y_pred_scaled = model.predict(X_test)
 
-# 2. Де-масштабировать истинные Y и предсказанные Y
+# 2. Descale true Y and predicted Y
 Y_pred_descaled = Y_pred_scaled #scaler_Y.inverse_transform(Y_pred_scaled)
 Y_true_descaled = Y_test #scaler_Y.inverse_transform(Y_test)
 
-# 3. Рассчитать финальные метрики
+# 3. Calculate final metrics
 r2 = r2_score(Y_true_descaled, Y_pred_descaled)
 mse = mean_squared_error(Y_true_descaled, Y_pred_descaled)
 mae = mean_absolute_error(Y_true_descaled, Y_pred_descaled)

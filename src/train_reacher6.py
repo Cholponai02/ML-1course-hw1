@@ -34,27 +34,27 @@ X_test = scaler_X.transform(X_test)
 
 print("Building model...")
 
-#1. Конфигурация A (Базовая)
+#1. Configuration A (Basic)
 #model = build_model(input_dim, output_dim)
-# LR=0.001, Архитектура=[128, 128, 64]
+# LR=0.001, architecture=[128, 128, 64]
 
-# #2. Конфигурация B (Быстрый Learning Rate)
+# #2. Configuration B (Fast Learning Rate)
 #model = build_model(input_dim, output_dim, learning_rate=0.01)
-# # LR=0.01, Архитектура=[128, 128, 64]
+# # LR=0.01, architecture=[128, 128, 64]
 #
-# #3. Конфигурация C (Медленный Learning Rate)
+# #3. Configuration C (Slow Learning Rate)
 #model = build_model(input_dim, output_dim, learning_rate=0.0001)
-# # LR=0.0001, Архитектура=[128, 128, 64]
+# # LR=0.0001, architecture=[128, 128, 64]
 #
-# #4. Конфигурация D (Более Широкая Архитектура)
+# #4. Configuration D (Wider architecture)
 #model = build_model(input_dim, output_dim, layer_sizes=[256, 128, 64])
-# # LR=0.001, Архитектура=[256, 128, 64]
+# # LR=0.001, architecture=[256, 128, 64]
 
-# Конфигурация E: Четыре слоя
+# Configuration E: Four layers
 #model = build_model(input_dim, output_dim, layer_sizes=[256, 256, 128, 64])
 ## LR=0.001
 
-# Конфигурация G: Архитектура A, No Y Scaling, Loss=MAE
+# Configuration G: architecture A, No Y Scaling, Loss=MAE
 model = build_model(input_dim, output_dim, loss_function='mae')
 
 model.summary()
@@ -81,17 +81,14 @@ training_time_sec = end_time - start_time
 training_time_min = training_time_sec / 60
 
 print(f"\nTraining complete in: {training_time_min:.2f} minutes ({training_time_sec:.2f} seconds)")
-# ⭐️ НОВЫЙ БЛОК: Расчет метрик на де-масштабированных данных ⭐️
-print("\n--- Расчет метрик на де-масштабированных данных ---")
 
-# 1. Сделать предсказания на масштабированных тестовых данных
+print("\n--- Calculating metrics on downscaled data ---")
+
 Y_pred_scaled = model.predict(X_test)
 
-# 2. Де-масштабировать истинные Y и предсказанные Y
 Y_pred_descaled = Y_pred_scaled#scaler_Y.inverse_transform(Y_pred_scaled)
 Y_true_descaled = Y_test #scaler_Y.inverse_transform(Y_test)
 
-# 3. Рассчитать финальные метрики
 r2 = r2_score(Y_true_descaled, Y_pred_descaled)
 mse = mean_squared_error(Y_true_descaled, Y_pred_descaled)
 mae = mean_absolute_error(Y_true_descaled, Y_pred_descaled)

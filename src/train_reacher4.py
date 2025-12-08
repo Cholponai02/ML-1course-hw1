@@ -32,12 +32,12 @@ X_test = scaler_X.transform(X_test)
 # Y_test = scaler_Y.transform(Y_test)
 
 print("Building model...")
-# # Конфигурация M: Базовая архитектура, Huber Loss, LR=0.001
+# # Configuration M: Basic architecture, Huber Loss, LR=0.001
 # model = build_model(input_dim, output_dim, learning_rate=0.001,
 #                     loss_function='huber')
-# Конфигурация N: Четыре слоя, Huber Loss, LR=0.001
+# Configuration N: Four layers, Huber Loss, LR=0.001
 model = build_model(input_dim, output_dim,
-                    layer_sizes=[256, 256, 128, 64], # <-- УВЕЛИЧЕННАЯ МОЩНОСТЬ
+                    layer_sizes=[256, 256, 128, 64], # <-- INCREASED POWER
                     learning_rate=0.001,
                     loss_function='huber')
 model.summary()
@@ -65,17 +65,13 @@ training_time_min = training_time_sec / 60
 
 print(f"\nTraining complete in: {training_time_min:.2f} minutes ({training_time_sec:.2f} seconds)")
 
-# ⭐️ НОВЫЙ БЛОК: Расчет метрик на де-масштабированных данных ⭐️
-print("\n--- Расчет метрик на де-масштабированных данных ---")
+print("\n--- Calculating metrics on downscaled data ---")
 
-# 1. Сделать предсказания на масштабированных тестовых данных
 Y_pred_scaled = model.predict(X_test)
 
-# 2. Де-масштабировать истинные Y и предсказанные Y
 Y_pred_descaled = Y_pred_scaled #scaler_Y.inverse_transform(Y_pred_scaled)
 Y_true_descaled = Y_test #scaler_Y.inverse_transform(Y_test)
 
-# 3. Рассчитать финальные метрики
 r2 = r2_score(Y_true_descaled, Y_pred_descaled)
 mse = mean_squared_error(Y_true_descaled, Y_pred_descaled)
 mae = mean_absolute_error(Y_true_descaled, Y_pred_descaled)
