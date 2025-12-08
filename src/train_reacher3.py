@@ -23,23 +23,38 @@ print("Scaling...")
 
 # Scaling (остается без изменений)
 scaler_X = StandardScaler()
-scaler_Y = StandardScaler()
+# scaler_Y = StandardScaler()
 
 X_train = scaler_X.fit_transform(X_train)
-Y_train = scaler_Y.fit_transform(Y_train)
+# Y_train = scaler_Y.fit_transform(Y_train)
 
 X_test = scaler_X.transform(X_test)
-Y_test = scaler_Y.transform(Y_test)
+# Y_test = scaler_Y.transform(Y_test)
 
 print("Building model...")
 
-model = build_model(input_dim, output_dim)
+#model = build_model(input_dim, output_dim, loss_function='mae')
+## Конфигурация I: Более широкая архитектура, MAE Loss
+# model = build_model(input_dim, output_dim,
+#                     layer_sizes=[256, 128, 64], # <-- Изменение
+#                     loss_function='mae')
+
+## Конфигурация J: Базовая архитектура, MAE Loss, СНИЖЕННЫЙ LR
+# model = build_model(input_dim, output_dim,
+#                     learning_rate=0.0001, # <-- КРИТИЧНОЕ ИЗМЕНЕНИЕ
+#                     loss_function='mae')
+# Конфигурация L: Средний LR, MAE Loss
+# model = build_model(input_dim, output_dim,
+#                     learning_rate=0.0005, # <-- Промежуточное значение
+#                     loss_function='mae')
+# Конфигурация K: Базовая архитектура, Huber Loss, LR=0.001
+model = build_model(input_dim, output_dim,
+                    learning_rate=0.001,
+                    loss_function='huber')
+
 model.summary()
 
-# ⭐️ Настройка Early Stopping ⭐️
-# Мониторим val_loss (потери на валидационном наборе)
-# patience=10: Ждем 10 эпох без улучшения перед остановкой
-# restore_best_weights=True: Возвращаем веса с наилучшей производительностью
+#Настройка Early Stopping
 early_stop_callback = EarlyStopping(
     monitor='val_loss',
     patience=10,
@@ -70,8 +85,8 @@ print("\n--- Расчет метрик на де-масштабированны�
 Y_pred_scaled = model.predict(X_test)
 
 # 2. Де-масштабировать истинные Y и предсказанные Y
-Y_pred_descaled = scaler_Y.inverse_transform(Y_pred_scaled)
-Y_true_descaled = scaler_Y.inverse_transform(Y_test)
+Y_pred_descaled = Y_pred_scaled #scaler_Y.inverse_transform(Y_pred_scaled)
+Y_true_descaled = Y_test #scaler_Y.inverse_transform(Y_test)
 
 # 3. Рассчитать финальные метрики
 r2 = r2_score(Y_true_descaled, Y_pred_descaled)
@@ -88,6 +103,6 @@ os.makedirs("../models", exist_ok=True)
 model.save("../models/reacher3_model.h5")
 
 joblib.dump(scaler_X, "../models/reacher3_scaler_X.gz")
-joblib.dump(scaler_Y, "../models/reacher3_scaler_Y.gz")
+# joblib.dump(scaler_Y, "../models/reacher3_scaler_Y.gz")
 
 print("Reacher3 training complete!")

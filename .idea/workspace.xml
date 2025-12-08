@@ -4,14 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="8cdd940d-95cc-44b6-a764-2988a2c8d319" name="Changes" comment="updated reachers">
+    <list default="true" id="8cdd940d-95cc-44b6-a764-2988a2c8d319" name="Changes" comment="added time and updated reacher6 - add more configurations">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/models/reacher3_model.h5" beforeDir="false" afterPath="$PROJECT_DIR$/models/reacher3_model.h5" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/models/reacher6_model.h5" beforeDir="false" afterPath="$PROJECT_DIR$/models/reacher6_model.h5" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/models/reacher4_model.h5" beforeDir="false" afterPath="$PROJECT_DIR$/models/reacher4_model.h5" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/train_reacher3.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/train_reacher3.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/train_reacher4.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/train_reacher4.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/train_reacher6.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/train_reacher6.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/utils.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/utils.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -100,7 +98,15 @@
       <option name="project" value="LOCAL" />
       <updated>1765037200976</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="added time and updated reacher6 - add more configurations">
+      <option name="closed" value="true" />
+      <created>1765043149138</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1765043149138</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -117,6 +123,7 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="created model and training" />
     <MESSAGE value="updated reachers" />
-    <option name="LAST_COMMIT_MESSAGE" value="updated reachers" />
+    <MESSAGE value="added time and updated reacher6 - add more configurations" />
+    <option name="LAST_COMMIT_MESSAGE" value="added time and updated reacher6 - add more configurations" />
   </component>
 </project>
